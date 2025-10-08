@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="magnetGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#cc00cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff33ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- 磁铁主体 -->
+  <rect x="16" y="14" width="16" height="20" rx="3" fill="url(#magnetGradient)" />
+  <!-- 磁铁北极 -->
+  <path d="M24 10L18 16h12z" fill="url(#magnetGradient)" />
+  <!-- 磁场线效果 -->
+  <path d="M10 24C10 18.5 14.5 14 20 14" stroke="rgba(255,0,255,0.5)" stroke-width="2" fill="none" />
+  <path d="M38 24C38 29.5 33.5 34 28 34" stroke="rgba(255,0,255,0.5)" stroke-width="2" fill="none" />
+  <path d="M8 20C10 15 14.5 12 20 12" stroke="rgba(255,0,255,0.5)" stroke-width="2" fill="none" />
+  <path d="M40 28C38 33 33.5 36 28 36" stroke="rgba(255,0,255,0.5)" stroke-width="2" fill="none" />
+</svg>

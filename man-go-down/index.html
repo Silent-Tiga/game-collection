@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Man Go Down - 100 Floors</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        
+        #gameInfo {
+            display: flex;
+            justify-content: space-between;
+            width: 800px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: rgba(50, 50, 50, 0.8);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 10; /* 确保游戏信息显示在所有元素上方 */
+        }
+        
+        #gameContainer {
+            position: relative;
+            border: 2px solid #333;
+        }
+        
+        #gameCanvas {
+            background-color: #111;
+            display: block;
+        }
+        
+        /* Button styles */
+        .menu-button {
+            padding: 12px 30px;
+            margin: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 160px;
+        }
+        
+        #playButton {
+            background-color: #00ff00;
+            color: #000;
+        }
+        
+        #playButton:hover {
+            background-color: #00cc00;
+            transform: scale(1.05);
+        }
+        
+        #shopButton {
+            background-color: #ffcc00;
+            color: #000;
+        }
+        
+        #shopButton:hover {
+            background-color: #ffaa00;
+            transform: scale(1.05);
+        }
+        
+        #instructionsButton {
+            background-color: #0099ff;
+            color: #000;
+        }
+        
+        #instructionsButton:hover {
+            background-color: #0066cc;
+            transform: scale(1.05);
+        }
+        
+        #backButton {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #ff6666;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            z-index: 20;
+        }
+        
+        #backButton:hover {
+            background-color: #ff3333;
+        }
+        
+        #mainMenuButtons {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+        
+        /* Instructions panel */
+        #instructionsPanel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 400px;
+            background-color: rgba(30, 30, 30, 0.95);
+            border: 2px solid #555;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+            z-index: 15;
+        }
+        
+        #instructionsPanel h2 {
+            color: #00ff00;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        
+        #instructionsPanel p {
+            color: #fff;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 将游戏信息显示区域移到canvas外部，确保始终可见 -->
+    <div id="gameInfo">
+        <div id="score">Score: 0</div>
+        <div id="level">Level: 1</div>
+        <div id="highScore">High Score: 0</div>
+        <div id="coinsDisplay">Coins: 0</div>
+        <div id="instructionsPanel">
+            <h2>Instructions</h2>
+            <p>Use Arrow Left and Arrow Right to move</p>
+            <p>Use Space Bar or Arrow Up to jump</p>
+            <p>Survive as long as possible and reach higher levels!</p>
+        </div>
+    </div>
+            <!-- Instructions panel -->
+
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="800"></canvas>
+        
+        <!-- Main menu buttons inside canvas -->
+        <div id="mainMenuButtons">
+            <button id="playButton" class="menu-button">Play</button>
+            <button id="shopButton" class="menu-button">Shop</button>
+    
+        </div>
+        
+
+        
+        <!-- Back button for instructions panel -->
+        <button id="backButton">Back</button>
+    </div>
+    
+    <script src="js/audio.js"></script>
+    <script src="js/adSystem.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
